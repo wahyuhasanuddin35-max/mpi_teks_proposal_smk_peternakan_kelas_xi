@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MPI Teks Proposal — Bahasa Indonesia SMK Kelas XI Peternakan</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Nunito untuk nuansa edukatif modern -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        agriGreen: '#2E7D32',
+                        agriDark: '#1B5E20',
+                        agriLight: '#E8F5E9',
+                        agriBrown: '#6D4C41',
+                        agriYellow: '#F9A825',
+                        agriCream: '#FAFDF7',
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Nunito"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* =========================================================
+           CUSTOM CSS: GAYA STAGE FLASH, ANIMASI TWEEN & INTERAKSI
+           ========================================================= */
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: radial-gradient(circle at top left, #1b4332 0%, #0f291e 60%, #1c1917 100%);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            overflow-x: hidden;
+        }
+
+        /* Bingkai Stage 16:9 ala Adobe Flash Player */
+        #flash-stage {
+            width: 100%;
+            max-width: 1120px;
+            aspect-ratio: 16 / 9;
+            min-height: 580px;
+            background-color: #FAFDF7;
+            border-radius: 20px;
+            border: 5px solid #4E342E;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(249, 168, 37, 0.35);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Responsif untuk layar HP / kecil agar tidak terpotong */
+        @media (max-width: 900px) {
+            body {
+                padding: 6px;
+                align-items: flex-start;
+            }
+            #flash-stage {
+                aspect-ratio: auto;
+                min-height: 94vh;
+                height: auto;
+                border-width: 3px;
+                border-radius: 14px;
+            }
+        }
+
+        /* Animasi Transisi Scene ala Flash Tween */
+        .scene {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+            overflow-y: auto;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .scene.active {
+            display: flex;
+            animation: flashSceneIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes flashSceneIn {
+            0% { opacity: 0; transform: scale(0.97) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.85); }
+            70% { transform: scale(1.03); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes pulseBtn {
+            0%, 100% { transform: scale(1); box-shadow: 0 8px 20px rgba(249, 168, 37, 0.45); }
+            50% { transform: scale(1.05); box-shadow: 0 12px 28px rgba(249, 168, 37, 0.7); }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+
+        @keyframes hotspotBlink {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(249, 168, 37, 0.65); }
+            50% { box-shadow: 0 0 0 6px rgba(249, 168, 37, 0); }
+        }
+
+        .animate-pop { animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+        .animate-pulse-btn { animation: pulseBtn 2s infinite ease-in-out; }
+        .animate-float { animation: floatSlow 3.2s infinite ease-in-out; }
+        .animate-shake { animation: shakeError 0.4s ease-in-out; }
+
+        /* Tombol 3D ala Flash */
+        .flash-btn {
+            transition: all 0.15s ease;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22);
+        }
+        .flash-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.24);
+        }
+        .flash-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.22);
+        }
+
+        /* Kartu Flip 3D untuk Kaidah Kebahasaan */
+        .flip-card {
+            perspective: 1000px;
+            cursor: pointer;
+            height: 155px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 14px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Hotspot Dokumen Proposal */
+        .doc-hotspot {
+            cursor: pointer;
+            border-radius: 8px;
+            padding: 6px 10px;
+            border: 2px dashed #F9A825;
+            background-color: rgba(249, 168, 37, 0.10);
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        .doc-hotspot:hover {
+            background-color: rgba(249, 168, 37, 0.24);
+            transform: translateX(3px);
+        }
+        .doc-hotspot.unvisited {
+            animation: hotspotBlink 2.2s infinite;
+        }
+        .doc-hotspot.active-hotspot {
+            border: 2px solid #2E7D32;
+            background-color: #E8F5E9;
+            animation: none;
+        }
+        .doc-hotspot.visited-hotspot {
+            border-style: solid;
+            border-color: #81C784;
+            animation: none;
+        }
+
+        /* Drag & Drop Mini Game */
+        .drag-item {
+            cursor: grab;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .drag-item:active { cursor: grabbing; }
+        .drag-item.selected-item {
+            ring: 3px solid #F9A825;
+            box-shadow: 0 0 0 3px #F9A825;
+            transform: scale(1.02);
+        }
+        .drop-slot {
+            transition: all 0.2s ease;
+            min-height: 54px;
+        }
+        .drop-slot.drag-over {
+            background-color: #E8F5E9;
+            border-color: #2E7D32;
+            transform: scale(1.01);
+        }
+
+        /* Custom Scrollbar Halus di dalam panel */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f1; border-radius: 8px; }
+        ::-webkit-scrollbar-thumb { background: #a5d6a7; border-radius: 8px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2E7D32; }
+
+        /* Konfeti Kanvas */
+        #confetti-canvas {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 40;
+        }
+    </style>
+</head>
+<body>
+
+<!-- =========================================================
+     WADAH UTAMA STAGE (16:9 FLASH PLAYER STYLE)
+     ========================================================= -->
+<div id="flash-stage">
+    <!-- Kanvas Konfeti untuk Layar Kemenangan Kuis -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- TOP BAR (Muncul di semua scene setelah Preloader) -->
+    <header id="top-bar" class="hidden bg-agriGreen text-white px-4 py-2.5 flex items-center justify-between border-b-4 border-agriDark z-20 shrink-0">
+        <div class="flex items-center gap-2.5">
+            <!-- Ikon Mini Kandang -->
+            <div class="w-8 h-8 rounded-lg bg-agriYellow text-agriBrown flex items-center justify-center font-black shadow-sm">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3L2 10h2v10h6v-6h4v6h6V10h2L12 3zm0 2.6L18 10v8h-2v-6H8v6H6v-8l6-4.4z"/>
+                </svg>
+            </div>
+            <div>
+                <div class="text-[10px] uppercase tracking-wider text-green-200 font-bold leading-none">Bahasa Indonesia • SMK XI Peternakan</div>
+                <h1 id="scene-title-bar" class="font-display font-extrabold text-sm sm:text-base leading-tight">Menu Utama</h1>
+            </div>
+        </div>
+
+        <!-- Indikator Progres & Kontrol Audio -->
+        <div class="flex items-center gap-3">
+            <div class="hidden sm:flex items-center gap-1.5 bg-agriDark/60 px-3 py-1 rounded-full text-xs font-semibold">
+                <span class="w-2 h-2 rounded-full bg-agriYellow animate-pulse"></span>
+                <span id="scene-indicator">Scene 2 / 6</span>
+            </div>
+            <button id="btn-mute" onclick="toggleAudio()" title="Matikan / Nyalakan Suara"
+                class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center transition cursor-pointer border border-white/20">
+                <!-- Ikon Sound On -->
+                <svg id="icon-sound-on" class="w-5 h-5 text-agriYellow" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+                </svg>
+                <!-- Ikon Sound Off -->
+                <svg id="icon-sound-off" class="w-5 h-5 text-red-300 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         SCENE 1: PRELOADER & HALAMAN INTRO
+         ========================================================= -->
+    <section id="scene-intro" class="scene active bg-gradient-to-br from-[#FAFDF7] via-[#E8F5E9] to-[#FFF8E1]">
+        <!-- Sub-view 1A: Preloader ala Flash -->
+        <div id="preloader-view" class="flex-1 flex flex-col items-center justify-center p-6 text-center">
+            <div class="w-full max-w-md">
+                <div class="text-xs font-extrabold uppercase tracking-widest text-agriGreen mb-2">Memuat Media Interaktif...</div>
+                <!-- Track Progress Bar dengan Anak Ayam Berjalan -->
+                <div class="relative pt-10 pb-2">
+                    <div id="chick-runner" class="absolute top-0 left-0 transition-all duration-75" style="transform: translateX(-18px);">
+                        <!-- SVG Anak Ayam Lucu -->
+                        <svg class="w-10 h-10 drop-shadow" viewBox="0 0 64 64">
+                            <ellipse cx="32" cy="38" rx="18" ry="15" fill="#F9A825"/>
+                            <circle cx="44" cy="24" r="12" fill="#FBC02D"/>
+                            <circle cx="48" cy="21" r="2.5" fill="#212121"/>
+                            <polygon points="55,23 63,26 55,29" fill="#E65100"/>
+                            <path d="M22 36 Q12 30 16 42 Z" fill="#F57F17"/>
+                            <line x1="27" y1="52" x2="25" y2="60" stroke="#E65100" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="37" y1="52" x2="40" y2="60" stroke="#E65100" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="w-full h-5 bg-white border-2 border-agriBrown rounded-full overflow-hidden shadow-inner p-0.5">
+                        <div id="preload-bar" class="h-full bg-gradient-to-r from-agriGreen to-agriYellow rounded-full transition-all duration-75" style="width: 0%;"></div>
+                    </div>
+                </div>
+                <div id="preload-percent" class="font-display font-black text-2xl text-agriBrown mt-1">0%</div>
+                <p class="text-xs text-stone-500 mt-1">Menyiapkan Aset Vektor & Audio Peternakan...</p>
+            </div>
+        </div>
+
+        <!-- Sub-view 1B: Halaman Judul Intro -->
+        <div id="title-view" class="hidden flex-1 flex-col md:flex-row items-center justify-between p-6 md:p-10 gap-6 relative overflow-hidden">
+            <!-- Dekorasi Latar Belakang Bukit Hijau -->
+            <svg class="absolute bottom-0 left-0 w-full h-28 pointer-events-none opacity-25" preserveAspectRatio="none" viewBox="0 0 1200 120">
+                <path d="M0,60 C300,120 600,0 1200,80 L1200,120 L0,120 Z" fill="#2E7D32"/>
+            </svg>
+
+            <!-- Kiri: Judul & Tombol Mulai -->
+            <div class="z-10 flex-1 text-center md:text-left">
+                <span class="inline-flex items-center gap-1.5 bg-agriGreen/15 text-agriDark font-extrabold text-xs px-3.5 py-1.5 rounded-full border border-agriGreen/30 mb-3">
+                    <span>🌾</span> BAHASA INDONESIA • SMK PERTANIAN & PETERNAKAN
+                </span>
+                <h1 class="font-display font-black text-3xl sm:text-4xl md:text-5xl text-agriDark leading-tight mb-2">
+                    MEDIA INTERAKTIF:<br>
+                    <span class="text-agriBrown">TEKS PROPOSAL</span>
+                </h1>
+                <p class="text-sm sm:text-base text-stone-600 font-medium max-w-lg mb-6 mx-auto md:mx-0">
+                    Belajar menyusun proposal kegiatan, penelitian, dan usaha <strong>Agribisnis Ternak</strong> secara interaktif khusus untuk siswa <strong>Kelas XI Peternakan</strong>.
+                </p>
+
+                <button onclick="startApp()"
+                    class="flash-btn animate-pulse-btn bg-agriYellow hover:bg-yellow-400 text-agriBrown font-display font-black text-lg px-8 py-3.5 rounded-2xl border-2 border-agriBrown inline-flex items-center gap-3 cursor-pointer">
+                    <span>MULAI BELAJAR</span>
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Kanan: Ilustrasi SVG Kandang Modern + Maskot Siswa SMK Peternakan -->
+            <div class="z-10 flex-1 flex flex-col items-center justify-center relative">
+                <!-- Balon Dialog Maskot -->
+                <div class="bg-white border-2 border-agriGreen rounded-2xl px-4 py-2.5 shadow-md mb-2 max-w-xs text-center relative animate-pop">
+                    <p class="text-xs sm:text-sm font-bold text-agriDark">"Halo Sobat Peternak! Siap merancang proposal proyek TEFA yang keren?"</p>
+                    <div class="w-3 h-3 bg-white border-r-2 border-b-2 border-agriGreen rotate-45 absolute -bottom-2 left-1/2 -translate-x-1/2"></div>
+                </div>
+
+                <!-- Ilustrasi SVG Gabungan Kandang & Maskot -->
+                <svg class="w-64 sm:w-80 h-auto animate-float drop-shadow-md" viewBox="0 0 360 240">
+                    <!-- Matahari -->
+                    <circle cx="305" cy="42" r="24" fill="#F9A825" opacity="0.9"/>
+                    <!-- Kandang Modern / Barn -->
+                    <polygon points="35,115 110,55 185,115" fill="#6D4C41"/>
+                    <rect x="48" y="115" width="124" height="90" fill="#8D6E63" rx="4"/>
+                    <rect x="85" y="145" width="50" height="60" fill="#4E342E" rx="3"/>
+                    <line x1="85" y1="145" x2="135" y2="205" stroke="#D7CCC8" stroke-width="2.5"/>
+                    <line x1="135" y1="145" x2="85" y2="205" stroke="#D7CCC8" stroke-width="2.5"/>
+                    <circle cx="110" cy="90" r="12" fill="#FFF8E1" stroke="#4E342E" stroke-width="3"/>
+                    <!-- Pagar Kayu -->
+                    <rect x="15" y="185" width="330" height="8" fill="#A1887F" rx="2"/>
+                    <rect x="25" y="170" width="8" height="35" fill="#6D4C41"/>
+                    <rect x="180" y="170" width="8" height="35" fill="#6D4C41"/>
+                    <rect x="325" y="170" width="8" height="35" fill="#6D4C41"/>
+                    <!-- Siluet Domba Lucu -->
+                    <g transform="translate(260, 155)">
+                        <ellipse cx="25" cy="25" rx="22" ry="15" fill="#FFFFFF" stroke="#6D4C41" stroke-width="2"/>
+                        <circle cx="10" cy="20" r="9" fill="#FFFFFF"/>
+                        <circle cx="38" cy="18" r="9" fill="#FFFFFF"/>
+                        <circle cx="48" cy="22" r="9" fill="#4E342E"/>
+                        <circle cx="51" cy="20" r="1.8" fill="#FFF"/>
+                        <line x1="14" y1="38" x2="14" y2="50" stroke="#4E342E" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="34" y1="38" x2="34" y2="50" stroke="#4E342E" stroke-width="4" stroke-linecap="round"/>
+                    </g>
+                    <!-- Maskot Siswa SMK Peternakan (Wearpack Hijau + Sepatu Bot + Clipboard) -->
+                    <g transform="translate(175, 68)">
+                        <!-- Kepala -->
+                        <circle cx="45" cy="32" r="21" fill="#FFCC99"/>
+                        <!-- Topi Lapangan Agribisnis -->
+                        <path d="M23 26 Q45 4 67 26 Z" fill="#2E7D32"/>
+                        <rect x="20" y="23" width="54" height="6" rx="3" fill="#1B5E20"/>
+                        <!-- Wajah -->
+                        <circle cx="38" cy="33" r="2.5" fill="#212121"/>
+                        <circle cx="52" cy="33" r="2.5" fill="#212121"/>
+                        <path d="M39 42 Q45 47 51 42" fill="none" stroke="#6D4C41" stroke-width="2.2" stroke-linecap="round"/>
+                        <!-- Badan Wearpack Hijau -->
+                        <rect x="25" y="54" width="40" height="52" rx="10" fill="#2E7D32"/>
+                        <rect x="33" y="64" width="24" height="16" rx="3" fill="#1B5E20"/>
+                        <!-- Lengan & Papan Proposal -->
+                        <rect x="11" y="58" width="14" height="36" rx="7" fill="#2E7D32"/>
+                        <rect x="65" y="58" width="14" height="34" rx="7" fill="#2E7D32"/>
+                        <rect x="62" y="70" width="26" height="32" rx="3" fill="#FFF8E1" stroke="#6D4C41" stroke-width="2.5"/>
+                        <line x1="67" y1="79" x2="83" y2="79" stroke="#2E7D32" stroke-width="2"/>
+                        <line x1="67" y1="86" x2="83" y2="86" stroke="#6D4C41" stroke-width="2"/>
+                        <line x1="67" y1="93" x2="78" y2="93" stroke="#6D4C41" stroke-width="2"/>
+                        <!-- Kaki & Sepatu Bot Kuning -->
+                        <rect x="29" y="104" width="13" height="24" fill="#1B5E20"/>
+                        <rect x="48" y="104" width="13" height="24" fill="#1B5E20"/>
+                        <path d="M27 124 H44 V136 H22 Q22 128 27 124 Z" fill="#F9A825"/>
+                        <path d="M46 124 H63 Q68 128 68 136 H46 Z" fill="#F9A825"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 2: MENU UTAMA (PAPAN AGRIBISNIS)
+         ========================================================= -->
+    <section id="scene-menu" class="scene p-5 md:p-7 bg-agriCream">
+        <div class="flex flex-col md:flex-row items-center justify-between mb-5 gap-3">
+            <div>
+                <h2 class="font-display font-black text-2xl md:text-3xl text-agriDark">Papan Menu Agribisnis</h2>
+                <p class="text-xs sm:text-sm text-stone-600">Pilih modul belajar di bawah ini sesuai urutan atau kebutuhan belajarmu.</p>
+            </div>
+            <div class="flex items-center gap-2 bg-agriLight border border-agriGreen/30 px-3.5 py-2 rounded-xl">
+                <span class="text-xl">🐄</span>
+                <div class="text-xs">
+                    <div class="font-bold text-agriDark">Kompetensi Vokasi</div>
+                    <div class="text-stone-600">Proposal Proyek & TEFA Peternakan</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid 5 Kartu Interaktif -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 flex-1 content-center">
+            <!-- Kartu 1 -->
+            <button onclick="goToScene('scene-tujuan')"
+                class="flash-btn group bg-white hover:bg-agriLight border-2 border-agriGreen/30 hover:border-agriGreen rounded-2xl p-4 text-left flex items-start gap-3.5 cursor-pointer">
+                <div class="w-12 h-12 rounded-xl bg-agriLight group-hover:bg-agriGreen text-agriGreen group-hover:text-white flex items-center justify-center shrink-0 transition">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase text-agriGreen tracking-wider">Modul 01</span>
+                    <h3 class="font-display font-extrabold text-base text-stone-800">Tujuan Pembelajaran</h3>
+                    <p class="text-xs text-stone-500 mt-0.5">CP, TP, dan peta alur menguasai teks proposal peternakan.</p>
+                </div>
+            </button>
+
+            <!-- Kartu 2 -->
+            <button onclick="goToScene('scene-materi')"
+                class="flash-btn group bg-white hover:bg-agriLight border-2 border-agriGreen/30 hover:border-agriGreen rounded-2xl p-4 text-left flex items-start gap-3.5 cursor-pointer">
+                <div class="w-12 h-12 rounded-xl bg-yellow-100 group-hover:bg-agriYellow text-agriBrown flex items-center justify-center shrink-0 transition">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase text-amber-600 tracking-wider">Modul 02</span>
+                    <h3 class="font-display font-extrabold text-base text-stone-800">Materi Interaktif</h3>
+                    <p class="text-xs text-stone-500 mt-0.5">Konsep, 8 sistematika proposal, & kartu flip kaidah kebahasaan.</p>
+                </div>
+            </button>
+
+            <!-- Kartu 3 -->
+            <button onclick="goToScene('scene-bedah')"
+                class="flash-btn group bg-white hover:bg-agriLight border-2 border-agriGreen/30 hover:border-agriGreen rounded-2xl p-4 text-left flex items-start gap-3.5 cursor-pointer">
+                <div class="w-12 h-12 rounded-xl bg-orange-100 group-hover:bg-agriBrown text-agriBrown group-hover:text-white flex items-center justify-center shrink-0 transition">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase text-agriBrown tracking-wider">Modul 03</span>
+                    <h3 class="font-display font-extrabold text-base text-stone-800">Bedah Proposal</h3>
+                    <p class="text-xs text-stone-500 mt-0.5">Analisis langsung Proposal Pembuatan Silase Domba via hotspot.</p>
+                </div>
+            </button>
+
+            <!-- Kartu 4 -->
+            <button onclick="goToScene('scene-game')"
+                class="flash-btn group bg-white hover:bg-agriLight border-2 border-agriGreen/30 hover:border-agriGreen rounded-2xl p-4 text-left flex items-start gap-3.5 cursor-pointer">
+                <div class="w-12 h-12 rounded-xl bg-emerald-100 group-hover:bg-emerald-600 text-emerald-700 group-hover:text-white flex items-center justify-center shrink-0 transition">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase text-emerald-700 tracking-wider">Modul 04 • Mini-Game</span>
+                    <h3 class="font-display font-extrabold text-base text-stone-800">Rakit Proposal TEFA!</h3>
+                    <p class="text-xs text-stone-500 mt-0.5">Susun urutan Proposal Budidaya Ayam Broiler (Drag & Drop).</p>
+                </div>
+            </button>
+
+            <!-- Kartu 5 -->
+            <button onclick="goToScene('scene-kuis')"
+                class="flash-btn group bg-gradient-to-br from-agriGreen to-agriDark text-white border-2 border-agriDark rounded-2xl p-4 text-left flex items-start gap-3.5 cursor-pointer sm:col-span-2 lg:col-span-2">
+                <div class="w-12 h-12 rounded-xl bg-agriYellow text-agriBrown flex items-center justify-center shrink-0 shadow">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                    </svg>
+                </div>
+                <div class="flex-1">
+                    <span class="text-[10px] font-extrabold uppercase text-agriYellow tracking-wider">Modul 05 • Evaluasi Akhir</span>
+                    <h3 class="font-display font-extrabold text-lg">Kuis Evaluasi Peternak Muda (5 Soal HOTS)</h3>
+                    <p class="text-xs text-green-100 mt-0.5">Uji pemahamanmu mengenai teks proposal peternakan dan raih lencana digital "Juragan Proposal Ternak"!</p>
+                </div>
+            </button>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 2B: TUJUAN PEMBELAJARAN
+         ========================================================= -->
+    <section id="scene-tujuan" class="scene p-5 md:p-7 bg-agriCream">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 flex-1 items-center">
+            <!-- Kartu CP & TP -->
+            <div class="md:col-span-2 space-y-4">
+                <div class="bg-white border-l-4 border-agriGreen rounded-xl p-4 shadow-sm">
+                    <h3 class="font-display font-extrabold text-sm uppercase text-agriGreen mb-1">Capaian Pembelajaran (CP) Fase F — SMK Kelas XI</h3>
+                    <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                        Peserta didik mampu mengevaluasi informasi, struktur, dan kaidah kebahasaan teks proposal serta merancang teks proposal kegiatan/proyek kejuruan peternakan secara logis, sistematis, dan persuasif.
+                    </p>
+                </div>
+
+                <div class="bg-white border-2 border-agriGreen/20 rounded-xl p-4 shadow-sm">
+                    <h3 class="font-display font-extrabold text-sm uppercase text-agriBrown mb-2.5">Tujuan Pembelajaran (TP)</h3>
+                    <ul class="space-y-2 text-xs sm:text-sm text-stone-700">
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-agriGreen text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                            <span>Mengidentifikasi pengertian dan jenis teks proposal (kegiatan, penelitian, usaha/TEFA) di bidang <strong>Agribisnis Ternak</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-agriGreen text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                            <span>Menganalisis 8 sistematika/struktur teks proposal beserta contoh konkretnya (seperti RAB pakan, DOC, dan vaksinasi).</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-agriGreen text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                            <span>Menerapkan kaidah kebahasaan teks proposal (istilah teknis peternakan, kalimat argumentatif, kata keakanan, dan makna denotatif).</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Panel Peta Alur & Maskot -->
+            <div class="bg-agriLight border-2 border-agriGreen/30 rounded-2xl p-4 flex flex-col items-center text-center">
+                <div class="text-4xl mb-2">🧑‍🌾</div>
+                <h4 class="font-display font-extrabold text-agriDark text-base mb-1">Alur Belajar Kita</h4>
+                <div class="w-full space-y-2 mt-2 text-xs font-bold text-left">
+                    <div class="bg-white px-3 py-2 rounded-lg border border-agriGreen/20 flex items-center gap-2">
+                        <span class="text-agriGreen">①</span> Pahami Konsep & Struktur
+                    </div>
+                    <div class="bg-white px-3 py-2 rounded-lg border border-agriGreen/20 flex items-center gap-2">
+                        <span class="text-agriGreen">②</span> Bedah Proposal Silase Domba
+                    </div>
+                    <div class="bg-white px-3 py-2 rounded-lg border border-agriGreen/20 flex items-center gap-2">
+                        <span class="text-agriGreen">③</span> Rakit Proposal Ayam Broiler
+                    </div>
+                    <div class="bg-white px-3 py-2 rounded-lg border border-agriGreen/20 flex items-center gap-2">
+                        <span class="text-agriGreen">④</span> Taklukkan Kuis HOTS!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 3: MATERI INTERAKTIF (3 SUB-SLIDE)
+         ========================================================= -->
+    <section id="scene-materi" class="scene p-4 md:p-6 bg-agriCream">
+        <!-- Tab Sub-Materi -->
+        <div class="flex flex-wrap gap-2 mb-4 shrink-0">
+            <button onclick="switchMateriTab(1)" id="tab-m1"
+                class="flash-btn px-4 py-2 rounded-xl font-display font-extrabold text-xs sm:text-sm bg-agriGreen text-white cursor-pointer">
+                1. Pengertian & Jenis
+            </button>
+            <button onclick="switchMateriTab(2)" id="tab-m2"
+                class="flash-btn px-4 py-2 rounded-xl font-display font-extrabold text-xs sm:text-sm bg-white text-agriDark border border-agriGreen/30 cursor-pointer">
+                2. Sistematika (8 Bagian)
+            </button>
+            <button onclick="switchMateriTab(3)" id="tab-m3"
+                class="flash-btn px-4 py-2 rounded-xl font-display font-extrabold text-xs sm:text-sm bg-white text-agriDark border border-agriGreen/30 cursor-pointer">
+                3. Kaidah Kebahasaan (Flip Card)
+            </button>
+        </div>
+
+        <!-- SUB-SLIDE 1: Pengertian & Jenis -->
+        <div id="materi-slide-1" class="flex-1 flex flex-col justify-between gap-3 animate-pop">
+            <div class="bg-white border-2 border-agriGreen/25 rounded-2xl p-4 shadow-sm">
+                <span class="text-[11px] font-extrabold uppercase text-agriGreen">Apa itu Teks Proposal?</span>
+                <p class="text-xs sm:text-sm text-stone-700 mt-1 leading-relaxed">
+                    <strong>Teks Proposal</strong> adalah rencana kerja yang disusun secara sistematis, terperinci, dan formal untuk diajukan kepada pihak tertentu (Kepala Sekolah, Ketua Jurusan Peternakan, atau Mitra Industri/DUDI) guna memperoleh <strong>persetujuan, izin, atau dukungan dana</strong>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 flex-1">
+                <div class="bg-white border-2 border-emerald-200 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:border-agriGreen transition">
+                    <div>
+                        <div class="text-2xl mb-1.5">🛡️</div>
+                        <h4 class="font-display font-extrabold text-agriDark text-base">Proposal Kegiatan</h4>
+                        <p class="text-xs text-stone-600 mt-1">Diajukan untuk menyelenggarakan acara, pelatihan, atau praktik lapangan bersama.</p>
+                    </div>
+                    <div class="mt-3 bg-agriLight rounded-lg p-2.5 text-xs text-agriDark font-semibold">
+                        📌 Contoh SMK Peternakan:<br><em>"Proposal Pelatihan Sanitasi & Biosekuriti Kandang Ternak."</em>
+                    </div>
+                </div>
+
+                <div class="bg-white border-2 border-amber-200 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:border-agriYellow transition">
+                    <div>
+                        <div class="text-2xl mb-1.5">🔬</div>
+                        <h4 class="font-display font-extrabold text-agriBrown text-base">Proposal Penelitian</h4>
+                        <p class="text-xs text-stone-600 mt-1">Diajukan untuk menguji hipotesis ilmiah atau inovasi pakan/kesehatan ternak.</p>
+                    </div>
+                    <div class="mt-3 bg-amber-50 rounded-lg p-2.5 text-xs text-agriBrown font-semibold">
+                        📌 Contoh SMK Peternakan:<br><em>"Uji Pengaruh Probiotik Herbal terhadap Bobot Ayam Pedaging."</em>
+                    </div>
+                </div>
+
+                <div class="bg-white border-2 border-orange-200 rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:border-agriBrown transition">
+                    <div>
+                        <div class="text-2xl mb-1.5">🥚</div>
+                        <h4 class="font-display font-extrabold text-orange-800 text-base">Proposal Usaha / TEFA</h4>
+                        <p class="text-xs text-stone-600 mt-1">Diajukan untuk merintis unit bisnis/PKK guna menarik modal atau persetujuan proyek.</p>
+                    </div>
+                    <div class="mt-3 bg-orange-50 rounded-lg p-2.5 text-xs text-orange-900 font-semibold">
+                        📌 Contoh SMK Peternakan:<br><em>"Proposal Budidaya Ayam Petelur Skala Teaching Factory (TEFA)."</em>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SUB-SLIDE 2: Sistematika 8 Bagian -->
+        <div id="materi-slide-2" class="hidden flex-1 grid grid-cols-1 md:grid-cols-12 gap-4">
+            <!-- Kiri: 8 Tombol Sistematika -->
+            <div class="md:col-span-5 grid grid-cols-2 gap-2 content-start" id="sistematika-buttons">
+                <!-- Diisi oleh JS -->
+            </div>
+            <!-- Kanan: Panel Detail Animasi -->
+            <div class="md:col-span-7 bg-white border-2 border-agriGreen/30 rounded-2xl p-5 shadow-sm flex flex-col justify-between" id="sistematika-detail">
+                <!-- Diisi oleh JS -->
+            </div>
+        </div>
+
+        <!-- SUB-SLIDE 3: Kaidah Kebahasaan (6 Kartu Flip 3D) -->
+        <div id="materi-slide-3" class="hidden flex-1 flex-col">
+            <p class="text-xs text-stone-600 mb-2.5 font-semibold">💡 Klik setiap kartu di bawah ini untuk membalik dan melihat contoh kalimatnya di bidang peternakan!</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 flex-1" id="flip-cards-container">
+                <!-- Diisi oleh JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 4: BEDAH CONTOH PROPOSAL PETERNAKAN (HOTSPOT)
+         ========================================================= -->
+    <section id="scene-bedah" class="scene p-4 md:p-6 bg-agriCream">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 shrink-0">
+            <div>
+                <h2 class="font-display font-extrabold text-lg sm:text-xl text-agriDark">Bedah Dokumen Proposal Peternakan</h2>
+                <p class="text-xs text-stone-600">Klik bagian dokumen yang disorot kuning untuk menganalisis struktur & kebahasaannya.</p>
+            </div>
+            <div class="bg-agriYellow/20 border border-agriYellow text-agriBrown font-extrabold text-xs px-3 py-1.5 rounded-full">
+                Progres Bedah: <span id="bedah-progress">0</span> / 6 Bagian
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 flex-1 min-h-0">
+            <!-- Kiri: Lembar Simulasi Dokumen -->
+            <div class="md:col-span-7 bg-white border-2 border-stone-300 rounded-xl p-4 shadow-inner overflow-y-auto space-y-2.5 text-xs sm:text-sm">
+                <div class="text-center border-b pb-2 mb-2">
+                    <span class="text-[10px] uppercase tracking-widest text-stone-400 font-bold">Simulasi Lembar Proposal SMK</span>
+                </div>
+
+                <!-- 6 Hotspot Dokumen -->
+                <div onclick="inspectHotspot(0)" id="hs-0" class="doc-hotspot unvisited">
+                    <div class="font-display font-black text-center text-agriDark text-sm">
+                        PROPOSAL KEGIATAN PRAKTIK PEMBUATAN PAKAN FERMENTASI (SILASE) UNTUK PENGGEMUKAN DOMBA
+                    </div>
+                </div>
+
+                <div onclick="inspectHotspot(1)" id="hs-1" class="doc-hotspot unvisited">
+                    <strong class="text-agriBrown">A. Latar Belakang:</strong> Ketersediaan hijauan segar sering menurun drastis pada musim kemarau sehingga mengganggu bobot ternak ruminansia. Oleh karena itu, teknologi fermentasi silase sangat penting diterapkan untuk menjamin ketersediaan ransum bergizi.
+                </div>
+
+                <div onclick="inspectHotspot(2)" id="hs-2" class="doc-hotspot unvisited">
+                    <strong class="text-agriBrown">B. Tujuan Kegiatan:</strong> Membekali siswa Kelas XI Peternakan keterampilan memfermentasi rumput gajah menjadi silase berkualitas serta menekan biaya pakan harian hingga 25%.
+                </div>
+
+                <div onclick="inspectHotspot(3)" id="hs-3" class="doc-hotspot unvisited">
+                    <strong class="text-agriBrown">C. Metode & Jadwal:</strong> Praktik akan dilaksanakan pada 15–17 Maret 2026 di Gudang Pakan SMK. Siswa akan mencacah hijauan, mencampur molases dan probiotik EM4, lalu memadatkannya ke dalam drum kedap udara.
+                </div>
+
+                <div onclick="inspectHotspot(4)" id="hs-4" class="doc-hotspot unvisited">
+                    <strong class="text-agriBrown">D. Rencana Anggaran Biaya (RAB):</strong> Drum plastik 150L (2 unit) Rp300.000; Molases 5 liter Rp60.000; Probiotik EM4 Peternakan (2 botol) Rp50.000; Dedak halus 20 kg Rp90.000. Total: Rp500.000.
+                </div>
+
+                <div onclick="inspectHotspot(5)" id="hs-5" class="doc-hotspot unvisited">
+                    <strong class="text-agriBrown">E. Penutup:</strong> Demikian proposal ini kami susun. Besar harapan kami agar Bapak/Ibu Kepala Program Keahlian Peternakan berkenan menyetujui kegiatan ini.
+                </div>
+            </div>
+
+            <!-- Kanan: Panel Analisis -->
+            <div class="md:col-span-5 bg-agriLight border-2 border-agriGreen/30 rounded-2xl p-4 flex flex-col justify-between overflow-y-auto" id="bedah-analysis-panel">
+                <div class="flex flex-col items-center justify-center h-full text-center p-4">
+                    <div class="text-4xl mb-2">🔍</div>
+                    <h3 class="font-display font-extrabold text-agriDark text-base">Belum Ada Bagian Dipilih</h3>
+                    <p class="text-xs text-stone-600 mt-1">Klik salah satu kotak bergaris kuning pada dokumen di sebelah kiri untuk membedah struktur dan kaidah kebahasaannya.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 5: MINI-GAME "RAKIT PROPOSAL TEFA!" (DRAG & DROP)
+         ========================================================= -->
+    <section id="scene-game" class="scene p-4 md:p-6 bg-agriCream">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 shrink-0">
+            <div>
+                <h2 class="font-display font-extrabold text-lg sm:text-xl text-agriDark">Mini-Game: Rakit Proposal TEFA Ayam Broiler!</h2>
+                <p class="text-xs text-stone-600">Seret (Drag & Drop) atau <strong>Klik Blok → Klik Slot</strong> untuk menyusun urutan yang benar (1 sampai 6).</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="checkGameOrder()" class="flash-btn bg-agriGreen hover:bg-agriDark text-white font-display font-extrabold text-xs px-4 py-2 rounded-xl cursor-pointer">
+                    ✅ Periksa Urutan
+                </button>
+                <button onclick="initGame()" class="flash-btn bg-agriYellow hover:bg-yellow-400 text-agriBrown font-display font-extrabold text-xs px-3.5 py-2 rounded-xl cursor-pointer">
+                    🔄 Acak & Ulangi
+                </button>
+            </div>
+        </div>
+
+        <!-- Pesan Status Game -->
+        <div id="game-feedback" class="hidden mb-2.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-center"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1 min-h-0">
+            <!-- Kiri: Bank Potongan Acak -->
+            <div class="bg-white border-2 border-stone-200 rounded-2xl p-3 flex flex-col overflow-y-auto">
+                <div class="text-xs font-extrabold uppercase text-agriBrown mb-2 flex items-center justify-between">
+                    <span>📦 Potongan Acak Proposal</span>
+                    <span class="text-[10px] text-stone-400 font-normal">Klik atau Seret</span>
+                </div>
+                <div id="game-pool" class="space-y-2 flex-1">
+                    <!-- Diisi oleh JS -->
+                </div>
+            </div>
+
+            <!-- Kanan: 6 Slot Urutan -->
+            <div class="bg-agriLight/60 border-2 border-agriGreen/30 rounded-2xl p-3 flex flex-col overflow-y-auto">
+                <div class="text-xs font-extrabold uppercase text-agriDark mb-2">📋 Urutan Sistematika Proposal (1 → 6)</div>
+                <div id="game-slots" class="space-y-2 flex-1">
+                    <!-- Diisi oleh JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SCENE 6: KUIS EVALUASI KONTEKSTUAL (5 SOAL HOTS)
+         ========================================================= -->
+    <section id="scene-kuis" class="scene p-4 md:p-6 bg-agriCream">
+        <!-- Tampilan Pertanyaan Kuis -->
+        <div id="quiz-question-view" class="flex-1 flex flex-col justify-between max-w-3xl mx-auto w-full">
+            <!-- Header Progress Kuis -->
+            <div>
+                <div class="flex items-center justify-between text-xs font-extrabold text-agriDark mb-1.5">
+                    <span id="quiz-counter">Soal 1 dari 5</span>
+                    <span class="bg-agriYellow/25 text-agriBrown px-3 py-0.5 rounded-full">Skor: <span id="quiz-score-live">0</span></span>
+                </div>
+                <div class="w-full h-2.5 bg-stone-200 rounded-full overflow-hidden mb-4">
+                    <div id="quiz-progress-bar" class="h-full bg-agriGreen transition-all duration-300" style="width: 20%;"></div>
+                </div>
+
+                <!-- Kotak Soal -->
+                <div class="bg-white border-2 border-agriGreen/25 rounded-2xl p-4 shadow-sm mb-3">
+                    <span id="quiz-badge" class="inline-block text-[10px] font-extrabold uppercase bg-agriLight text-agriGreen px-2.5 py-0.5 rounded-full mb-1.5">Studi Kasus Peternakan</span>
+                    <p id="quiz-question-text" class="text-sm sm:text-base font-bold text-stone-800 leading-snug"></p>
+                </div>
+
+                <!-- Pilihan Jawaban -->
+                <div id="quiz-options" class="grid grid-cols-1 gap-2">
+                    <!-- Diisi oleh JS -->
+                </div>
+            </div>
+
+            <!-- Kotak Pembahasan & Tombol Next -->
+            <div id="quiz-explanation-box" class="hidden mt-3 p-3.5 rounded-xl border-2 text-xs sm:text-sm animate-pop">
+                <div id="quiz-explanation-title" class="font-extrabold mb-1"></div>
+                <p id="quiz-explanation-text" class="text-stone-700 leading-relaxed"></p>
+                <div class="mt-2.5 text-right">
+                    <button onclick="nextQuizQuestion()" class="flash-btn bg-agriGreen hover:bg-agriDark text-white font-display font-extrabold text-xs px-5 py-2 rounded-xl cursor-pointer">
+                        Soal Berikutnya →
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tampilan Hasil Akhir Kuis -->
+        <div id="quiz-result-view" class="hidden flex-1 flex-col items-center justify-center text-center p-4 animate-pop">
+            <div id="result-badge-svg" class="mb-3"></div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-agriGreen">Evaluasi Selesai!</span>
+            <h2 id="result-title" class="font-display font-black text-2xl sm:text-3xl text-agriDark mt-1">Juragan Proposal Ternak</h2>
+            <div class="my-3 inline-flex items-baseline gap-1 bg-white border-2 border-agriYellow px-6 py-2 rounded-2xl shadow-sm">
+                <span class="text-xs font-bold text-stone-500">Nilai Akhir:</span>
+                <span id="result-score" class="font-display font-black text-4xl text-agriBrown">100</span>
+                <span class="text-sm font-bold text-stone-400">/100</span>
+            </div>
+            <p id="result-message" class="text-xs sm:text-sm text-stone-600 max-w-md mb-5"></p>
+            <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="startQuiz()" class="flash-btn bg-agriYellow hover:bg-yellow-400 text-agriBrown font-display font-extrabold text-sm px-6 py-2.5 rounded-xl cursor-pointer">
+                    🔄 Ulangi Kuis
+                </button>
+                <button onclick="goToScene('scene-menu')" class="flash-btn bg-agriGreen hover:bg-agriDark text-white font-display font-extrabold text-sm px-6 py-2.5 rounded-xl cursor-pointer">
+                    🏠 Kembali ke Menu
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         BOTTOM NAVIGATION BAR (KONSISTEN ALA FLASH)
+         ========================================================= -->
+    <footer id="bottom-bar" class="hidden bg-white border-t-2 border-stone-200 px-4 py-2 flex items-center justify-between z-20 shrink-0">
+        <button onclick="goToScene('scene-menu')"
+            class="flash-btn bg-agriLight hover:bg-green-200 text-agriDark font-display font-extrabold text-xs sm:text-sm px-3.5 py-1.5 rounded-xl flex items-center gap-1.5 cursor-pointer">
+            <span>🏠</span> <span>Menu</span>
+        </button>
+
+        <div class="flex items-center gap-2">
+            <button id="btn-prev-scene" onclick="navigateStep(-1)"
+                class="flash-btn bg-stone-100 hover:bg-stone-200 text-stone-700 font-display font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-xl cursor-pointer">
+                ← Kembali
+            </button>
+            <button id="btn-next-scene" onclick="navigateStep(1)"
+                class="flash-btn bg-agriGreen hover:bg-agriDark text-white font-display font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-xl cursor-pointer">
+                Lanjut →
+            </button>
+        </div>
+    </footer>
+</div>
+
+<!-- =========================================================
+     JAVASCRIPT: ENGINE FLASH INTERAKTIF, AUDIO & KONTEN
+     ========================================================= -->
+<script>
+    /* ---------------------------------------------------------
+       1. WEB AUDIO API (EFEK SUARA TANPA FILE EKSTERNAL)
+       --------------------------------------------------------- */
+    let audioCtx = null;
+    let isMuted = false;
+
+    function initAudio() {
+        if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (AudioContextClass) audioCtx = new AudioContextClass();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+    }
+
+    function playSFX(type) {
+        if (isMuted) return;
+        initAudio();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'click') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(620, now);
+            osc.frequency.exponentialRampToValueAtTime(880, now + 0.06);
+            gain.gain.setValueAtTime(0.12, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+            osc.start(now);
+            osc.stop(now + 0.07);
+        } else if (type === 'flip') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(350, now);
+            osc.frequency.exponentialRampToValueAtTime(520, now + 0.09);
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+            osc.start(now);
+            osc.stop(now + 0.1);
+        } else if (type === 'correct') {
+            // Ding harmonis 2 nada
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(587.33, now); // D5
+            osc.frequency.setValueAtTime(880, now + 0.09); // A5
+            gain.gain.setValueAtTime(0.16, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+            osc.start(now);
+            osc.stop(now + 0.32);
+        } else if (type === 'wrong') {
+            // Buzz lembut
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(190, now);
+            osc.frequency.linearRampToValueAtTime(140, now + 0.22);
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            osc.start(now);
+            osc.stop(now + 0.24);
+        } else if (type === 'fanfare') {
+            // Arpeggio kemenangan
+            const notes = [523.25, 659.25, 783.99, 1046.5];
+            notes.forEach((freq, idx) => {
+                const o = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                o.type = 'triangle';
+                o.frequency.setValueAtTime(freq, now + idx * 0.1);
+                g.gain.setValueAtTime(0.15, now + idx * 0.1);
+                g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.35);
+                o.connect(g);
+                g.connect(audioCtx.destination);
+                o.start(now + idx * 0.1);
+                o.stop(now + idx * 0.1 + 0.35);
+            });
+        }
+    }
+
+    function toggleAudio() {
+        isMuted = !isMuted;
+        document.getElementById('icon-sound-on').classList.toggle('hidden', isMuted);
+        document.getElementById('icon-sound-off').classList.toggle('hidden', !isMuted);
+        if (!isMuted) playSFX('click');
+    }
+
+    /* ---------------------------------------------------------
+       2. PRELOADER ALA FLASH & MANAJEMEN SCENE
+       --------------------------------------------------------- */
+    const sceneOrder = [
+        { id: 'scene-menu', title: 'Menu Utama Agribisnis', label: 'Scene 2 / 6' },
+        { id: 'scene-tujuan', title: 'Tujuan Pembelajaran', label: 'Scene 2B / 6' },
+        { id: 'scene-materi', title: 'Materi Interaktif Teks Proposal', label: 'Scene 3 / 6' },
+        { id: 'scene-bedah', title: 'Bedah Proposal Peternakan', label: 'Scene 4 / 6' },
+        { id: 'scene-game', title: 'Mini-Game: Rakit Proposal TEFA', label: 'Scene 5 / 6' },
+        { id: 'scene-kuis', title: 'Kuis Evaluasi Peternak Muda', label: 'Scene 6 / 6' }
+    ];
+    let currentSceneId = 'scene-intro';
+
+    function runPreloader() {
+        let percent = 0;
+        const bar = document.getElementById('preload-bar');
+        const txt = document.getElementById('preload-percent');
+        const chick = document.getElementById('chick-runner');
+
+        const interval = setInterval(() => {
+            percent += 4;
+            if (percent > 100) percent = 100;
+            bar.style.width = percent + '%';
+            txt.textContent = percent + '%';
+            chick.style.left = percent + '%';
+
+            if (percent >= 100) {
+                clearInterval(interval);
+                setTimeout(() => {
+                    document.getElementById('preloader-view').classList.add('hidden');
+                    const titleView = document.getElementById('title-view');
+                    titleView.classList.remove('hidden');
+                    titleView.classList.add('flex');
+                }, 260);
+            }
+        }, 65);
+    }
+
+    function startApp() {
+        playSFX('correct');
+        document.getElementById('top-bar').classList.remove('hidden');
+        document.getElementById('bottom-bar').classList.remove('hidden');
+        goToScene('scene-menu');
+    }
+
+    function goToScene(targetId) {
+        playSFX('click');
+        document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+        document.getElementById(targetId).classList.add('active');
+        currentSceneId = targetId;
+
+        const info = sceneOrder.find(s => s.id === targetId);
+        if (info) {
+            document.getElementById('scene-title-bar').textContent = info.title;
+            document.getElementById('scene-indicator').textContent = info.label;
+        }
+
+        // Atur status tombol Back/Next
+        const idx = sceneOrder.findIndex(s => s.id === targetId);
+        document.getElementById('btn-prev-scene').style.visibility = idx <= 0 ? 'hidden' : 'visible';
+        document.getElementById('btn-next-scene').style.visibility = idx >= sceneOrder.length - 1 ? 'hidden' : 'visible';
+
+        // Inisialisasi khusus saat masuk scene tertentu
+        if (targetId === 'scene-game' && !gameInitialized) initGame();
+        if (targetId === 'scene-kuis' && !quizInitialized) startQuiz();
+        stopConfetti();
+    }
+
+    function navigateStep(delta) {
+        const idx = sceneOrder.findIndex(s => s.id === currentSceneId);
+        const nextIdx = idx + delta;
+        if (nextIdx >= 0 && nextIdx < sceneOrder.length) {
+            goToScene(sceneOrder[nextIdx].id);
+        }
+    }
+
+    /* ---------------------------------------------------------
+       3. SCENE 3: MATERI INTERAKTIF (SISTEMATIKA & FLIP CARDS)
+       --------------------------------------------------------- */
+    const sistematikaData = [
+        {
+            num: 1, title: 'Judul Proposal',
+            desc: 'Nama kegiatan atau proyek yang singkat, jelas, dan mencerminkan isi proposal.',
+            example: '"Proposal Proyek TEFA Budidaya Ayam Broiler Pola Close House Kelas XI Peternakan."'
+        },
+        {
+            num: 2, title: 'Latar Belakang',
+            desc: 'Alasan logis dan urgensi mengapa kegiatan/proyek peternakan tersebut penting dilaksanakan.',
+            example: '"Tingginya permintaan daging ayam sehat serta kebutuhan praktik manajemen kandang bagi siswa SMK."'
+        },
+        {
+            num: 3, title: 'Tujuan Kegiatan',
+            desc: 'Target atau hasil nyata yang ingin dicapai setelah proyek selesai dilaksanakan.',
+            example: '"Meningkatkan keterampilan siswa dalam mengelola masa brooding dan mencapai FCR optimal (≤ 1,5)."'
+        },
+        {
+            num: 4, title: 'Sasaran / Ruang Lingkup',
+            desc: 'Pihak yang terlibat langsung serta batasan objek ternak atau lokasi kegiatan.',
+            example: '"Siswa Kelas XI Agribisnis Ternak Unggas sebanyak 32 orang di Kandang Praktik Unit 2."'
+        },
+        {
+            num: 5, title: 'Jadwal & Pelaksanaan',
+            desc: 'Rincian waktu, tempat, serta tahapan teknis dari persiapan kandang hingga panen.',
+            example: '"Minggu 1: Sanitasi & pengapuran kandang; Minggu 2: Chick-in DOC; Minggu 5: Panen & pemasaran."'
+        },
+        {
+            num: 6, title: 'Susunan Panitia / Tim',
+            desc: 'Struktur penanggung jawab agar pembagian tugas piket kandang berjalan disiplin.',
+            example: '"Penanggung Jawab: Kaprog Peternakan; Ketua Proyek: Andi; Divisi Pakan & Kesehatan: Siti."'
+        },
+        {
+            num: 7, title: 'Rencana Anggaran (RAB)',
+            desc: 'Perhitungan rinci estimasi biaya operasional yang realistis dan transparan.',
+            example: '"DOC 200 ekor (Rp1.600.000), Pakan Starter & Finisher (Rp2.400.000), Vaksin ND-IB & Sekam (Rp350.000)."'
+        },
+        {
+            num: 8, title: 'Penutup',
+            desc: 'Kalimat harapan persetujuan, ucapan terima kasih, serta kolom tanda tangan pengesahan.',
+            example: '"Demikian proposal ini kami ajukan, atas dukungan dan persetujuan Bapak/Ibu kami ucapkan terima kasih."'
+        }
+    ];
+
+    const flipCardsData = [
+        {
+            title: 'Argumentatif & Persuasif',
+            icon: '💬',
+            color: 'bg-emerald-50 border-emerald-300',
+            front: 'Meyakinkan pembaca dengan alasan logis agar proposal disetujui.',
+            back: 'Contoh: "Fermentasi silase sangat penting diterapkan karena mampu menekan biaya pakan hingga 25% saat musim kemarau."'
+        },
+        {
+            title: 'Istilah Teknis Peternakan',
+            icon: '🧬',
+            color: 'bg-amber-50 border-amber-300',
+            front: 'Kosakata khusus kejuruan yang dipakai di bidang Agribisnis Ternak.',
+            back: 'Contoh: Biosekuriti, ransum, silase, FCR (Feed Conversion Ratio), ruminansia, brooding, vaksinasi, mortalitas.'
+        },
+        {
+            title: 'Kata Kerja Tindakan',
+            icon: '🛠️',
+            color: 'bg-orange-50 border-orange-300',
+            front: 'Kata kerja yang menyatakan aktivitas konkret pada tahapan kerja.',
+            back: 'Contoh: Memvaksinasi ayam, memfermentasi hijauan, mendisinfeksi kandang, menimbang bobot ternak.'
+        },
+        {
+            title: 'Pendefinisian & Perincian',
+            icon: '📑',
+            color: 'bg-lime-50 border-lime-300',
+            front: 'Menjelaskan istilah dan merinci langkah-langkah secara urut.',
+            back: 'Contoh: "Silase adalah pakan hijauan awetan..." | Perincian: "Pertama, cacah rumput; selain itu, tambahkan molases."'
+        },
+        {
+            title: 'Kata Keakanan',
+            icon: '📅',
+            color: 'bg-teal-50 border-teal-300',
+            front: 'Menunjukkan bahwa kegiatan masih berupa rencana di masa depan.',
+            back: 'Contoh: "Kegiatan chick-in AKAN dilaksanakan pada...", "Proyek ini DIRENCANAKAN berlangsung 35 hari."'
+        },
+        {
+            title: 'Makna Denotatif',
+            icon: '🎯',
+            color: 'bg-stone-100 border-stone-300',
+            front: 'Bahasa lugas, objektif, dan apa adanya (tanpa kiasan/bunga kata).',
+            back: 'Benar: "Suhu kandang brooding dijaga 32°C." (Bukan: "Kandang harus sehangat pelukan ibu.")'
+        }
+    ];
+
+    function switchMateriTab(tabNum) {
+        playSFX('click');
+        [1, 2, 3].forEach(n => {
+            const btn = document.getElementById('tab-m' + n);
+            const slide = document.getElementById('materi-slide-' + n);
+            if (n === tabNum) {
+                btn.className = 'flash-btn px-4 py-2 rounded-xl font-display font-extrabold text-xs sm:text-sm bg-agriGreen text-white cursor-pointer';
+                slide.classList.remove('hidden');
+                if (n === 2) slide.classList.add('grid');
+                if (n === 3) slide.classList.add('flex');
+            } else {
+                btn.className = 'flash-btn px-4 py-2 rounded-xl font-display font-extrabold text-xs sm:text-sm bg-white text-agriDark border border-agriGreen/30 cursor-pointer';
+                slide.classList.add('hidden');
+            }
+        });
+    }
+
+    function renderSistematika() {
+        const container = document.getElementById('sistematika-buttons');
+        container.innerHTML = sistematikaData.map((item, i) => `
+            <button onclick="selectSistematika(${i})" id="sist-btn-${i}"
+                class="flash-btn text-left p-2.5 rounded-xl border-2 text-xs font-bold transition cursor-pointer ${i === 0 ? 'bg-agriGreen text-white border-agriDark' : 'bg-white text-stone-700 border-stone-200 hover:border-agriGreen'}">
+                <span class="inline-block w-5 h-5 rounded-full text-center leading-5 mr-1 ${i === 0 ? 'bg-agriYellow text-agriBrown' : 'bg-agriLight text-agriDark'}">${item.num}</span>
+                ${item.title}
+            </button>
+        `).join('');
+        selectSistematika(0, true);
+    }
+
+    function selectSistematika(index, silent = false) {
+        if (!silent) playSFX('click');
+        sistematikaData.forEach((_, i) => {
+            const btn = document.getElementById('sist-btn-' + i);
+            if (!btn) return;
+            if (i === index) {
+                btn.className = 'flash-btn text-left p-2.5 rounded-xl border-2 text-xs font-bold transition cursor-pointer bg-agriGreen text-white border-agriDark';
+            } else {
+                btn.className = 'flash-btn text-left p-2.5 rounded-xl border-2 text-xs font-bold transition cursor-pointer bg-white text-stone-700 border-stone-200 hover:border-agriGreen';
+            }
+        });
+
+        const item = sistematikaData[index];
+        const detail = document.getElementById('sistematika-detail');
+        detail.innerHTML = `
+            <div class="animate-pop">
+                <span class="inline-block bg-agriYellow/25 text-agriBrown font-extrabold text-xs px-3 py-1 rounded-full mb-2">Bagian ke-${item.num} dari 8</span>
+                <h3 class="font-display font-black text-xl sm:text-2xl text-agriDark mb-2">${item.title}</h3>
+                <p class="text-xs sm:text-sm text-stone-700 leading-relaxed mb-4">${item.desc}</p>
+            </div>
+            <div class="bg-agriLight border-l-4 border-agriGreen rounded-xl p-3.5 animate-pop">
+                <div class="text-[11px] font-extrabold uppercase text-agriGreen mb-1">🐄 Contoh Konteks SMK Peternakan:</div>
+                <p class="text-xs sm:text-sm font-semibold text-agriDark italic">${item.example}</p>
+            </div>
+        `;
+    }
+
+    function renderFlipCards() {
+        const container = document.getElementById('flip-cards-container');
+        container.innerHTML = flipCardsData.map((card, i) => `
+            <div class="flip-card" onclick="toggleFlip(this)">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front ${card.color} border-2 shadow-sm text-center">
+                        <div class="text-2xl mb-1">${card.icon}</div>
+                        <h4 class="font-display font-extrabold text-sm text-stone-800">${card.title}</h4>
+                        <p class="text-[11px] text-stone-600 mt-1">${card.front}</p>
+                        <span class="text-[10px] font-bold text-agriGreen mt-2">↻ Klik untuk contoh</span>
+                    </div>
+                    <div class="flip-card-back bg-agriDark text-white border-2 border-agriYellow shadow-md">
+                        <div class="text-[10px] font-extrabold uppercase text-agriYellow mb-1">${card.title}</div>
+                        <p class="text-xs leading-relaxed">${card.back}</p>
+                        <span class="text-[10px] text-green-300 mt-2 text-right">↻ Balik</span>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function toggleFlip(el) {
+        playSFX('flip');
+        el.classList.toggle('flipped');
+    }
+
+    /* ---------------------------------------------------------
+       4. SCENE 4: BEDAH PROPOSAL PETERNAKAN (HOTSPOT)
+       --------------------------------------------------------- */
+    const hotspotData = [
+        {
+            struktur: '1. Judul Proposal',
+            fungsi: 'Memberikan gambaran utama tentang fokus kegiatan praktik pembuatan pakan awetan (silase) untuk ternak domba.',
+            kebahasaan: 'Menggunakan bahasa baku, makna denotatif (lugas), dan istilah teknis kejuruan ("fermentasi", "silase").'
+        },
+        {
+            struktur: '2. Latar Belakang',
+            fungsi: 'Memaparkan masalah nyata di lapangan (krisis hijauan saat kemarau) sebagai dasar urgensi kegiatan.',
+            kebahasaan: 'Mengandung pernyataan argumentatif & persuasif ("Oleh karena itu, teknologi fermentasi silase sangat penting diterapkan...") serta istilah teknis ("ruminansia", "ransum").'
+        },
+        {
+            struktur: '3. Tujuan Kegiatan',
+            fungsi: 'Menyatakan target kompetensi siswa dan manfaat ekonomi (efisiensi biaya pakan 25%) secara terukur.',
+            kebahasaan: 'Menggunakan kata kerja tindakan ("membekali", "memfermentasi", "menekan") serta data angka objektif (denotatif).'
+        },
+        {
+            struktur: '4. Metode & Jadwal Pelaksanaan',
+            fungsi: 'Menjelaskan kapan, di mana, dan bagaimana prosedur teknis pembuatan silase dilakukan.',
+            kebahasaan: 'Menggunakan kata keakanan ("akan dilaksanakan", "akan mencacah"), kata kerja tindakan ("mencampur", "memadatkan"), dan istilah teknis ("molases", "probiotik EM4").'
+        },
+        {
+            struktur: '5. Rencana Anggaran Biaya (RAB)',
+            fungsi: 'Merinci kebutuhan bahan, volume/jumlah, dan total biaya secara transparan agar mudah disetujui sekolah.',
+            kebahasaan: 'Menggunakan kata perincian item yang sistematis dan angka nominal yang lugas (makna denotatif).'
+        },
+        {
+            struktur: '6. Penutup',
+            fungsi: 'Menyampaikan harapan persetujuan kepada pimpinan jurusan secara sopan dan formal.',
+            kebahasaan: 'Menggunakan kalimat persuasif halus dan ragam bahasa resmi ("Besar harapan kami agar Bapak/Ibu... berkenan menyetujui").'
+        }
+    ];
+    const visitedHotspots = new Set();
+
+    function inspectHotspot(idx) {
+        playSFX('correct');
+        visitedHotspots.add(idx);
+        document.getElementById('bedah-progress').textContent = visitedHotspots.size;
+
+        for (let i = 0; i < hotspotData.length; i++) {
+            const el = document.getElementById('hs-' + i);
+            el.classList.remove('active-hotspot');
+            if (visitedHotspots.has(i)) {
+                el.classList.remove('unvisited');
+                el.classList.add('visited-hotspot');
+            }
+        }
+        document.getElementById('hs-' + idx).classList.add('active-hotspot');
+
+        const data = hotspotData[idx];
+        const panel = document.getElementById('bedah-analysis-panel');
+        panel.innerHTML = `
+            <div class="animate-pop space-y-3">
+                <div class="inline-flex items-center gap-1.5 bg-agriGreen text-white text-xs font-extrabold px-3 py-1 rounded-full">
+                    <span>📌</span> Analisis Struktur
+                </div>
+                <h3 class="font-display font-black text-xl text-agriDark">${data.struktur}</h3>
+                <div class="bg-white rounded-xl p-3 border border-agriGreen/20">
+                    <div class="text-[11px] font-extrabold uppercase text-agriBrown mb-1">Fungsi Bagian:</div>
+                    <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">${data.fungsi}</p>
+                </div>
+                <div class="bg-amber-50 rounded-xl p-3 border border-amber-300">
+                    <div class="text-[11px] font-extrabold uppercase text-amber-800 mb-1">Kaidah Kebahasaan:</div>
+                    <p class="text-xs sm:text-sm text-stone-800 leading-relaxed">${data.kebahasaan}</p>
+                </div>
+            </div>
+            <div class="mt-3 text-[11px] font-bold text-agriGreen text-right">
+                ${visitedHotspots.size === 6 ? '🎉 Hebat! Semua 6 bagian telah kamu bedah!' : 'Lanjutkan klik bagian dokumen lainnya →'}
+            </div>
+        `;
+    }
+
+    /* ---------------------------------------------------------
+       5. SCENE 5: MINI-GAME "RAKIT PROPOSAL TEFA!" (DRAG & CLICK)
+       --------------------------------------------------------- */
+    const correctGameItems = [
+        { id: 'g1', order: 1, label: 'Judul Proposal', snippet: 'Proposal Usaha Budidaya Ayam Broiler Skala TEFA Kelas XI Peternakan.' },
+        { id: 'g2', order: 2, label: 'Latar Belakang', snippet: 'Kebutuhan protein hewani terus meningkat sehingga usaha ayam broiler sangat prospektif.' },
+        { id: 'g3', order: 3, label: 'Tujuan Usaha', snippet: 'Melatih jiwa wirausaha siswa dan menghasilkan panen ayam pedaging berkualitas tinggi.' },
+        { id: 'g4', order: 4, label: 'Jadwal Pemeliharaan', snippet: 'Hari 1–14 masa brooding & vaksinasi; Hari 15–30 pembesaran; Hari 32 panen raya.' },
+        { id: 'g5', order: 5, label: 'Rencana Anggaran (RAB)', snippet: 'DOC 100 ekor Rp850.000, Pakan 3 sak Rp1.260.000, Vitamin & Sekam Rp190.000.' },
+        { id: 'g6', order: 6, label: 'Penutup', snippet: 'Demikian proposal usaha ini kami ajukan, semoga mendapat dukungan dana TEFA.' }
+    ];
+
+    let gameInitialized = false;
+    let selectedBlockId = null;
+    let slotAssignments = [null, null, null, null, null, null];
+
+    function initGame() {
+        gameInitialized = true;
+        selectedBlockId = null;
+        slotAssignments = [null, null, null, null, null, null];
+
+        const fb = document.getElementById('game-feedback');
+        fb.classList.add('hidden');
+
+        // Acak urutan blok
+        const shuffled = [...correctGameItems].sort(() => Math.random() - 0.5);
+        renderGameBoard(shuffled);
+    }
+
+    function renderGameBoard(poolItems) {
+        const pool = document.getElementById('game-pool');
+        pool.innerHTML = '';
+
+        poolItems.forEach(item => {
+            pool.appendChild(createBlockElement(item));
+        });
+
+        const slotsContainer = document.getElementById('game-slots');
+        slotsContainer.innerHTML = '';
+        for (let i = 0; i < 6; i++) {
+            const slot = document.createElement('div');
+            slot.className = 'drop-slot bg-white border-2 border-dashed border-agriGreen/40 rounded-xl p-2 flex items-center gap-2.5 cursor-pointer';
+            slot.dataset.slotIndex = i;
+            slot.innerHTML = `
+                <span class="w-6 h-6 rounded-full bg-agriGreen text-white text-xs font-black flex items-center justify-center shrink-0">${i + 1}</span>
+                <span class="slot-placeholder text-xs text-stone-400 italic">Letakkan bagian ke-${i + 1} di sini...</span>
+            `;
+
+            // Drag & Drop Events
+            slot.addEventListener('dragover', e => {
+                e.preventDefault();
+                slot.classList.add('drag-over');
+            });
+            slot.addEventListener('dragleave', () => slot.classList.remove('drag-over'));
+            slot.addEventListener('drop', e => {
+                e.preventDefault();
+                slot.classList.remove('drag-over');
+                const blockId = e.dataTransfer.getData('text/plain');
+                if (blockId) placeBlockInSlot(blockId, i);
+            });
+
+            // Click-to-place Event (Ramah HP/Touchscreen)
+            slot.addEventListener('click', () => {
+                if (selectedBlockId) {
+                    placeBlockInSlot(selectedBlockId, i);
+                } else if (slotAssignments[i]) {
+                    // Kembalikan ke pool jika diklik
+                    returnBlockToPool(i);
+                }
+            });
+
+            slotsContainer.appendChild(slot);
+        }
+    }
+
+    function createBlockElement(item) {
+        const div = document.createElement('div');
+        div.id = 'block-' + item.id;
+        div.draggable = true;
+        div.className = 'drag-item bg-amber-50 hover:bg-amber-100 border-2 border-agriYellow rounded-xl p-2 text-xs shadow-sm';
+        div.innerHTML = `
+            <div class="font-extrabold text-agriBrown">${item.label}</div>
+            <div class="text-[11px] text-stone-600 leading-tight mt-0.5">${item.snippet}</div>
+        `;
+
+        div.addEventListener('dragstart', e => {
+            e.dataTransfer.setData('text/plain', item.id);
+            selectedBlockId = item.id;
+        });
+
+        div.addEventListener('click', e => {
+            e.stopPropagation();
+            playSFX('click');
+            document.querySelectorAll('.drag-item').forEach(el => el.classList.remove('selected-item'));
+            if (selectedBlockId === item.id) {
+                selectedBlockId = null;
+            } else {
+                selectedBlockId = item.id;
+                div.classList.add('selected-item');
+            }
+        });
+
+        return div;
+    }
+
+    function placeBlockInSlot(blockId, slotIdx) {
+        playSFX('click');
+        // Jika slot sudah terisi, kembalikan isi lama ke pool
+        if (slotAssignments[slotIdx]) {
+            returnBlockToPool(slotIdx, true);
+        }
+
+        // Hapus dari slot lama jika blok ini berasal dari slot lain
+        const oldSlot = slotAssignments.indexOf(blockId);
+        if (oldSlot !== -1) {
+            slotAssignments[oldSlot] = null;
+            resetSlotVisual(oldSlot);
+        }
+
+        slotAssignments[slotIdx] = blockId;
+        const blockEl = document.getElementById('block-' + blockId);
+        if (blockEl) blockEl.remove();
+
+        const item = correctGameItems.find(x => x.id === blockId);
+        const slotEl = document.querySelector(`.drop-slot[data-slot-index="${slotIdx}"]`);
+        slotEl.classList.remove('border-dashed', 'border-red-500', 'bg-red-50', 'border-green-600', 'bg-green-50');
+        slotEl.classList.add('border-solid', 'border-agriGreen', 'bg-white');
+        slotEl.innerHTML = `
+            <span class="w-6 h-6 rounded-full bg-agriGreen text-white text-xs font-black flex items-center justify-center shrink-0">${slotIdx + 1}</span>
+            <div class="flex-1 text-xs">
+                <div class="font-extrabold text-agriDark">${item.label}</div>
+                <div class="text-[11px] text-stone-600 leading-tight">${item.snippet}</div>
+            </div>
+            <span class="text-[10px] text-stone-400 font-bold px-1">✕</span>
+        `;
+        selectedBlockId = null;
+    }
+
+    function returnBlockToPool(slotIdx, silent = false) {
+        if (!silent) playSFX('click');
+        const blockId = slotAssignments[slotIdx];
+        if (!blockId) return;
+        slotAssignments[slotIdx] = null;
+        resetSlotVisual(slotIdx);
+
+        const item = correctGameItems.find(x => x.id === blockId);
+        document.getElementById('game-pool').appendChild(createBlockElement(item));
+    }
+
+    function resetSlotVisual(slotIdx) {
+        const slotEl = document.querySelector(`.drop-slot[data-slot-index="${slotIdx}"]`);
+        slotEl.className = 'drop-slot bg-white border-2 border-dashed border-agriGreen/40 rounded-xl p-2 flex items-center gap-2.5 cursor-pointer';
+        slotEl.innerHTML = `
+            <span class="w-6 h-6 rounded-full bg-agriGreen text-white text-xs font-black flex items-center justify-center shrink-0">${slotIdx + 1}</span>
+            <span class="slot-placeholder text-xs text-stone-400 italic">Letakkan bagian ke-${slotIdx + 1} di sini...</span>
+        `;
+    }
+
+    function checkGameOrder() {
+        let correctCount = 0;
+        const fb = document.getElementById('game-feedback');
+
+        for (let i = 0; i < 6; i++) {
+            const slotEl = document.querySelector(`.drop-slot[data-slot-index="${i}"]`);
+            const assignedId = slotAssignments[i];
+            const expectedId = correctGameItems[i].id;
+
+            slotEl.classList.remove('animate-shake', 'border-green-600', 'bg-green-50', 'border-red-500', 'bg-red-50');
+            if (assignedId === expectedId) {
+                correctCount++;
+                slotEl.classList.add('border-green-600', 'bg-green-50');
+            } else {
+                slotEl.classList.add('border-red-500', 'bg-red-50', 'animate-shake');
+            }
+        }
+
+        fb.classList.remove('hidden');
+        if (correctCount === 6) {
+            playSFX('fanfare');
+            fb.className = 'mb-2.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-center bg-green-100 text-green-800 border border-green-400 animate-pop';
+            fb.textContent = '🎉 Sempurna (6/6)! Urutan Proposal TEFA Budidaya Ayam Broiler sudah 100% sistematis!';
+        } else {
+            playSFX('wrong');
+            fb.className = 'mb-2.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-center bg-red-100 text-red-800 border border-red-300';
+            fb.textContent = `Masih ada yang kurang tepat (${correctCount}/6 Benar). Klik slot berwarna merah untuk memindahkannya!`;
+        }
+    }
+
+    /* ---------------------------------------------------------
+       6. SCENE 6: KUIS EVALUASI KONTEKSTUAL (5 SOAL HOTS)
+       --------------------------------------------------------- */
+    const quizQuestions = [
+        {
+            badge: 'Soal 1 • Latar Belakang Argumentatif',
+            q: 'Tim siswa Kelas XI Peternakan akan mengajukan "Proposal Pelatihan Biosekuriti Kandang Ayam". Kalimat Latar Belakang yang paling tepat dan argumentatif adalah...',
+            options: [
+                'Pelatihan ini diadakan agar siswa bisa berkumpul dan berfoto bersama di kandang sekolah.',
+                'Tingginya risiko penyebaran virus flu burung dan ND menuntut penerapan biosekuriti ketat agar angka mortalitas ternak dapat ditekan.',
+                'Biosekuriti kandang sangat mahal sehingga sebaiknya sekolah tidak perlu membeli disinfektan.',
+                'Kandang sekolah kami sudah sangat bagus sehingga pelatihan ini hanya sekadar formalitas.'
+            ],
+            correct: 1,
+            explain: 'Latar belakang harus memuat alasan logis, faktual, dan argumentatif mengenai urgensi kegiatan (mencegah penyakit dan menekan mortalitas ternak).'
+        },
+        {
+            badge: 'Soal 2 • Istilah Teknis Peternakan',
+            q: 'Perhatikan kutipan proposal berikut: "Pemberian ransum berkualitas pada masa brooding sangat menentukan nilai FCR ayam broiler." Istilah teknis kejuruan peternakan dalam kalimat tersebut adalah...',
+            options: [
+                'Pemberian, berkualitas, menentukan',
+                'Masa, sangat, nilai',
+                'Ransum, brooding, FCR, ayam broiler',
+                'Proposal, kalimat, kutipan'
+            ],
+            correct: 2,
+            explain: 'Ransum (campuran pakan), brooding (masa pemanasan DOC), FCR (rasio konversi pakan), dan ayam broiler adalah istilah teknis khas bidang peternakan.'
+        },
+        {
+            badge: 'Soal 3 • Makna Denotatif (Lugas)',
+            q: 'Dalam proposal usaha peternakan tertulis: "Kami ingin beternak domba agar kantong kami tebal dan masa depan secerah mentari." Perbaikan kalimat tersebut agar bermakna denotatif (lugas) adalah...',
+            options: [
+                'Kami ingin beternak domba agar meraih keuntungan finansial dan melatih kemandirian usaha siswa.',
+                'Kami ingin beternak domba agar menjadi raja ternak yang berjaya di angkasa.',
+                'Usaha domba ini diharapkan menjadi tangga emas menuju istana kesuksesan.',
+                'Beternak domba bagaikan menanam pohon uang di ladang hijau sekolah.'
+            ],
+            correct: 0,
+            explain: 'Teks proposal bersifat formal dan objektif sehingga wajib menggunakan makna denotatif (lugas), bukan ungkapan kiasan/konotatif seperti "kantong tebal".'
+        },
+        {
+            badge: 'Soal 4 • Analisis Rencana Anggaran Biaya (RAB)',
+            q: 'Komponen biaya operasional utama yang WAJIB tercantum dalam RAB "Proposal Proyek TEFA Budidaya Ayam Broiler" adalah...',
+            options: [
+                'Sewa sound system panggung, spanduk konser, dan kostum tari.',
+                'Pembelian DOC (Day Old Chick), pakan starter-finisher, vaksin ND-IB, sekam, dan disinfektan.',
+                'Pembelian bibit padi, pupuk urea, dan traktor bajak sawah.',
+                'Biaya rekreasi panitia dan pembelian hadiah doorprize.'
+            ],
+            correct: 1,
+            explain: 'RAB budidaya ayam broiler harus mencantumkan kebutuhan langsung pemeliharaan unggas seperti bibit DOC, pakan, vaksinasi, litter/sekam, dan sanitasi.'
+        },
+        {
+            badge: 'Soal 5 • Kata Keakanan & Kata Kerja Tindakan',
+            q: 'Manakah kutipan jadwal kegiatan proposal pembuatan silase berikut yang memuat KATA KEAKANAN sekaligus KATA KERJA TINDAKAN?',
+            options: [
+                'Rumput gajah adalah tanaman hijauan yang berwarna hijau segar.',
+                'Kemarin siswa sudah melihat drum plastik yang berada di gudang pakan.',
+                'Pada hari kedua, siswa AKAN MENCACAH rumput gajah dan MENCAMPURKAN molases secara merata.',
+                'Silase domba sangat disukai oleh seluruh peternak di desa.'
+            ],
+            correct: 2,
+            explain: 'Kata "akan" menunjukkan kata keakanan (rencana masa depan), sedangkan "mencacah" dan "mencampurkan" adalah kata kerja tindakan konkret.'
+        }
+    ];
+
+    let quizInitialized = false;
+    let currentQIndex = 0;
+    let quizScore = 0;
+    let answeredCurrent = false;
+
+    function startQuiz() {
+        quizInitialized = true;
+        currentQIndex = 0;
+        quizScore = 0;
+        answeredCurrent = false;
+        stopConfetti();
+
+        document.getElementById('quiz-result-view').classList.add('hidden');
+        document.getElementById('quiz-result-view').classList.remove('flex');
+        document.getElementById('quiz-question-view').classList.remove('hidden');
+        document.getElementById('quiz-score-live').textContent = '0';
+
+        renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+        answeredCurrent = false;
+        const q = quizQuestions[currentQIndex];
+
+        document.getElementById('quiz-counter').textContent = `Soal ${currentQIndex + 1} dari ${quizQuestions.length}`;
+        document.getElementById('quiz-progress-bar').style.width = (((currentQIndex + 1) / quizQuestions.length) * 100) + '%';
+        document.getElementById('quiz-badge').textContent = q.badge;
+        document.getElementById('quiz-question-text').textContent = q.q;
+        document.getElementById('quiz-explanation-box').classList.add('hidden');
+
+        const optsContainer = document.getElementById('quiz-options');
+        const letters = ['A', 'B', 'C', 'D'];
+        optsContainer.innerHTML = q.options.map((opt, idx) => `
+            <button onclick="selectQuizOption(${idx})" id="qopt-${idx}"
+                class="flash-btn text-left bg-white hover:bg-agriLight border-2 border-stone-200 hover:border-agriGreen rounded-xl p-3 text-xs sm:text-sm font-semibold text-stone-700 flex items-start gap-3 cursor-pointer">
+                <span class="w-6 h-6 rounded-lg bg-agriLight text-agriDark font-black text-xs flex items-center justify-center shrink-0">${letters[idx]}</span>
+                <span>${opt}</span>
+            </button>
+        `).join('');
+    }
+
+    function selectQuizOption(selectedIdx) {
+        if (answeredCurrent) return;
+        answeredCurrent = true;
+
+        const q = quizQuestions[currentQIndex];
+        const isCorrect = selectedIdx === q.correct;
+
+        if (isCorrect) {
+            quizScore += 20;
+            playSFX('correct');
+            document.getElementById('quiz-score-live').textContent = quizScore;
+        } else {
+            playSFX('wrong');
+        }
+
+        // Tandai jawaban benar & salah
+        q.options.forEach((_, idx) => {
+            const btn = document.getElementById('qopt-' + idx);
+            btn.disabled = true;
+            btn.classList.remove('hover:bg-agriLight', 'hover:border-agriGreen');
+            if (idx === q.correct) {
+                btn.classList.add('bg-green-100', 'border-green-600', 'text-green-900');
+            } else if (idx === selectedIdx && !isCorrect) {
+                btn.classList.add('bg-red-100', 'border-red-500', 'text-red-900', 'animate-shake');
+            } else {
+                btn.classList.add('opacity-60');
+            }
+        });
+
+        // Tampilkan Pembahasan
+        const expBox = document.getElementById('quiz-explanation-box');
+        const expTitle = document.getElementById('quiz-explanation-title');
+        const expText = document.getElementById('quiz-explanation-text');
+        expBox.classList.remove('hidden');
+
+        if (isCorrect) {
+            expBox.className = 'mt-3 p-3.5 rounded-xl border-2 text-xs sm:text-sm animate-pop bg-green-50 border-green-400';
+            expTitle.textContent = '✅ Jawaban Benar! (+20 Poin)';
+            expTitle.className = 'font-extrabold mb-1 text-green-800';
+        } else {
+            expBox.className = 'mt-3 p-3.5 rounded-xl border-2 text-xs sm:text-sm animate-pop bg-red-50 border-red-300';
+            expTitle.textContent = '❌ Kurang Tepat! Simak Pembahasannya:';
+            expTitle.className = 'font-extrabold mb-1 text-red-800';
+        }
+        expText.textContent = q.explain;
+    }
+
+    function nextQuizQuestion() {
+        playSFX('click');
+        currentQIndex++;
+        if (currentQIndex < quizQuestions.length) {
+            renderQuizQuestion();
+        } else {
+            showQuizResult();
+        }
+    }
+
+    function showQuizResult() {
+        document.getElementById('quiz-question-view').classList.add('hidden');
+        const resView = document.getElementById('quiz-result-view');
+        resView.classList.remove('hidden');
+        resView.classList.add('flex');
+
+        document.getElementById('result-score').textContent = quizScore;
+
+        let title = '';
+        let msg = '';
+        let badgeColor = '#F9A825';
+
+        if (quizScore >= 80) {
+            title = '🏆 Juragan Proposal Ternak';
+            msg = 'Luar biasa! Kamu sangat menguasai struktur dan kaidah kebahasaan teks proposal peternakan. Siap memimpin proyek TEFA di sekolah!';
+            badgeColor = '#F9A825';
+            playSFX('fanfare');
+            startConfetti();
+        } else if (quizScore >= 60) {
+            title = '🌱 Calon Agribisnis Handal';
+            msg = 'Bagus sekali! Pemahamanmu sudah cukup kuat. Coba tinjau kembali bagian Bedah Proposal agar nilaimu sempurna 100.';
+            badgeColor = '#2E7D32';
+            playSFX('correct');
+        } else {
+            title = '💪 Semangat Peternak Muda';
+            msg = 'Jangan menyerah! Yuk buka kembali Materi Interaktif dan Mini-Game Rakit Proposal, lalu coba kuis ini lagi.';
+            badgeColor = '#6D4C41';
+            playSFX('click');
+        }
+
+        document.getElementById('result-title').textContent = title;
+        document.getElementById('result-message').textContent = msg;
+        document.getElementById('result-badge-svg').innerHTML = `
+            <svg class="w-24 h-24 drop-shadow-md mx-auto animate-float" viewBox="0 0 100 100">
+                <circle cx="50" cy="45" r="36" fill="${badgeColor}" stroke="#4E342E" stroke-width="4"/>
+                <circle cx="50" cy="45" r="28" fill="#FAFDF7" stroke="${badgeColor}" stroke-width="2" stroke-dasharray="4 3"/>
+                <polygon points="50,24 56,38 71,38 59,47 63,61 50,52 37,61 41,47 29,38 44,38" fill="${badgeColor}"/>
+                <polygon points="32,76 24,96 42,88" fill="#2E7D32"/>
+                <polygon points="68,76 76,96 58,88" fill="#2E7D32"/>
+            </svg>
+        `;
+    }
+
+    /* ---------------------------------------------------------
+       7. EFEK KONFETI KANVAS (UNTUK SKOR TINGGI)
+       --------------------------------------------------------- */
+    let confettiAnimId = null;
+    function startConfetti() {
+        const canvas = document.getElementById('confetti-canvas');
+        const stage = document.getElementById('flash-stage');
+        canvas.width = stage.clientWidth;
+        canvas.height = stage.clientHeight;
+        const ctx = canvas.getContext('2d');
+        const colors = ['#2E7D32', '#F9A825', '#6D4C41', '#81C784', '#FF7043'];
+        const pieces = Array.from({ length: 75 }, () => ({
+            x: Math.random() * canvas.width,
+            y: Math.random() * -canvas.height,
+            w: 7 + Math.random() * 6,
+            h: 5 + Math.random() * 5,
+            vy: 2 + Math.random() * 3,
+            vx: -1 + Math.random() * 2,
+            rot: Math.random() * Math.PI,
+            color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+
+        function loop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            pieces.forEach(p => {
+                p.y += p.vy;
+                p.x += p.vx;
+                p.rot += 0.08;
+                if (p.y > canvas.height) p.y = -10;
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                ctx.restore();
+            });
+            confettiAnimId = requestAnimationFrame(loop);
+        }
+        loop();
+    }
+
+    function stopConfetti() {
+        if (confettiAnimId) {
+            cancelAnimationFrame(confettiAnimId);
+            confettiAnimId = null;
+        }
+        const canvas = document.getElementById('confetti-canvas');
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    }
+
+    /* ---------------------------------------------------------
+       8. INISIALISASI SAAT HALAMAN DIMUAT
+       --------------------------------------------------------- */
+    window.onload = function () {
+        renderSistematika();
+        renderFlipCards();
+        runPreloader();
+    };
+</script>
+</body>
+</html>
